@@ -1,3 +1,5 @@
+> Maintained in [chirag127/yt-bookmarks-userscript](https://github.com/chirag127/yt-bookmarks-userscript). [Install](https://raw.githubusercontent.com/chirag127/yt-bookmarks-userscript/main/yt-bookmarks.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
+
 # YT Bookmarks
 
 Named timestamps on a video: "chorus at 1:12", "the bit about the car".
