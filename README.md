@@ -56,3 +56,22 @@ its own.
 ## Docs
 
 Collection documentation is single-sourced in the workspace bundle: `c:\ws\docs\okf\`.
+
+## Run and test
+
+There is no build and no package manifest. The script is one file, `yt-bookmarks.user.js`.
+
+```bash
+node --check yt-bookmarks.user.js
+grep -c "GM_registerMenuCommand('Settings…', settingsPopup);" yt-bookmarks.user.js   # 1
+grep -c "innerHTML" yt-bookmarks.user.js                                            # 0
+```
+
+These are static checks. A live test needs ScriptCat (or a compatible manager) on a YouTube watch page.
+
+## Project layout
+
+- `yt-bookmarks.user.js` - the userscript (metadata block plus one IIFE).
+- `AGENTS.md` - rules for agents changing this script.
+- `okf/` - knowledge bundle; start at `okf/index.md`.
+- `LICENSE` - MIT.
