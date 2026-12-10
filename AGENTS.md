@@ -1,7 +1,6 @@
-# AGENTS.md — YT Bookmarks
+# yt-bookmarks
 
-Read the collection rules first: [`../AGENTS.md`](../AGENTS.md). Documentation lives once in
-`c:\ws\docs\okf\` — do not create an `okf/` copy here.
+Read the collection [AGENTS.md](../../AGENTS.md) first.
 
 ## What this repo is
 
@@ -17,7 +16,7 @@ delete. The only YouTube surface it touches is the player's `currentTime`.
    `Ytk.storeDel`, never a stored empty array.
 5. **Seeking is the whole write surface.** `video.currentTime = t`; no `play()`, no playlist call,
    no API call. There is no write endpoint in this script at all.
-6. **Core is required, pinned:** `@require …/yt-core-lib-1.3.0.js`. No core helper is
+6. **Core is required, pinned:** `@require …/yt-core-lib-1.4.0.js`. No core helper is
    re-implemented — this script only adds time formatting, which the core does not have.
 
 ## Why the code looks the way it does
@@ -57,3 +56,11 @@ Then check it on a real video: add a bookmark at 0:30, jump away, click it back,
 it is still listed, toggle **List bookmarks in timestamp order** off and confirm the order follows
 insertion, then delete it and confirm the key is gone from storage. Static checks alone are not a
 live test.
+
+## Why this file remains
+
+These rules preserve this script's platform-specific behavior and compatibility boundaries; the collection guide does not define them.
+
+## Local syntax check
+
+Run `node --check yt-bookmarks.user.js` from this repository. This checks syntax, not installed or live-site behavior.
