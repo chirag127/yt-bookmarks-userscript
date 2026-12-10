@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT Bookmarks
 // @namespace    https://github.com/chirag127
-// @version      1.0.1
+// @version      1.0.2
 // @description  Named timestamps on any YouTube video, kept in synced storage. Click one to jump there, delete the ones you no longer need.
 // @author       chirag127
 // @license      MIT
@@ -188,7 +188,6 @@
   // ---------------------------------------------------------------- settings
 
   function settingsPopup() {
-    const before = raw();
     Ytk.openSettings({
       title: 'YT Bookmarks',
       subtitle: 'Named timestamps on the video you are watching. Only the display changes here.',
@@ -212,9 +211,9 @@
       actions: [
         { label: 'Open the bookmark panel', run: openBookmarks },
         { label: 'Add a bookmark at the current time', run: addAtCurrent }
-      ],
-      // Core 1.3.0 rebuilds ytk.settings from its own defaults on save, so merge back.
-      onSave: function (next) { Ytk.storeSet('settings', Object.assign({}, before, next)); }
+      ]
+      // No onSave: core 1.4.0 Save already merges the draft into the stored blob and keeps
+      // unknown keys. A snapshot merge here would restore the old bm* values.
     });
   }
 

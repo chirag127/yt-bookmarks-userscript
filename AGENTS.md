@@ -36,8 +36,9 @@ delete. The only YouTube surface it touches is the player's `currentTime`.
   core's own `DEFAULTS` keys, so `bmAutoLabel` and `bmSortByTime` are read from
   `Ytk.storeGet('settings', {})`, and each field's `def` is seeded from that blob so the popup shows
   the saved value instead of a hard-coded default.
-- **Settings survive because of `onSave`.** Core 1.3.0's save path rebuilds `ytk.settings` from the
-  core defaults and drops unknown keys; the `onSave` merge puts the two `bm*` keys back.
+- **No `onSave`.** Core 1.4.0's Save merges the draft into the stored `settings` blob and keeps
+  unknown keys. Do not add an `onSave` that re-writes a snapshot taken when the popup opened: it
+  restores the old `bm*` values (fixed in 1.0.2; `tests/settings-save.test.mjs` guards it).
 - **Page guard is a URL test at `document-idle`.** The README states the consequence plainly: an
   in-app navigation onto a watch page needs a reload for the toolbar to appear. Do not "fix" this by
   dropping the guard — the collection rule requires one.
@@ -47,6 +48,7 @@ delete. The only YouTube surface it touches is the player's `currentTime`.
 ## Verification before claiming a change works
 
 ```bash
+node --test tests/                                                                  # all pass
 node --check yt-bookmarks.user.js
 grep -c "GM_registerMenuCommand('Settings…', settingsPopup);" yt-bookmarks.user.js   # 1
 grep -c "innerHTML" yt-bookmarks.user.js                                            # 0

@@ -7,7 +7,13 @@ generated: {by: claude-code, at: 2026-12-07}
 
 # Commands
 
-Run from the repository root. There is no package manifest, build or test suite.
+Run from the repository root. There is no package manifest or build.
+
+Tests (Node built-in runner, no dependencies). Healthy output ends with `# fail 0` (verified 2026-12-10).
+
+```bash
+node --test tests/
+```
 
 Syntax check. Healthy output is empty with exit code 0 (verified 2026-12-07).
 

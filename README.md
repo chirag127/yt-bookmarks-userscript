@@ -33,10 +33,6 @@ One entry — **Settings…** — opens the shared settings popup.
 | Use the timestamp as the name when the name is left blank | `bmAutoLabel` | on | blank name becomes `4:20`; turn it off to require a name |
 | List bookmarks in timestamp order | `bmSortByTime` | on | off keeps them in the order you added them |
 
-Known bug: saving the popup currently reverts these two toggles to their previous values, because
-the script's `onSave` re-writes the settings snapshot taken when the popup opened (see
-`okf/architecture.md`).
-
 The popup also offers **Open the bookmark panel** and **Add a bookmark at the current time**.
 
 ## Notes
@@ -70,16 +66,18 @@ Project knowledge lives in the local bundle: start at `okf/index.md`.
 There is no build and no package manifest. The script is one file, `yt-bookmarks.user.js`.
 
 ```bash
+node --test tests/                                                                  # all pass
 node --check yt-bookmarks.user.js
 grep -c "GM_registerMenuCommand('Settings…', settingsPopup);" yt-bookmarks.user.js   # 1
 grep -c "innerHTML" yt-bookmarks.user.js                                            # 0 (grep exits 1 on zero matches)
 ```
 
-These are static checks. A live test needs ScriptCat (or a compatible manager) on a YouTube watch page.
+The tests run the script in a Node `vm` against a small `Ytk` stub. They are not a live test. A live test needs ScriptCat (or a compatible manager) on a YouTube watch page.
 
 ## Project layout
 
 - `yt-bookmarks.user.js` - the userscript (metadata block plus one IIFE).
+- `tests/` - Node test suite (`node --test tests/`).
 - `AGENTS.md` - rules for agents changing this script.
 - `okf/` - knowledge bundle; start at `okf/index.md`.
 - `LICENSE` - MIT.
